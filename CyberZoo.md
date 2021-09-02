@@ -15,7 +15,7 @@ The Cyberzoo is an indoor arena where we perform our tests. It is equipped with 
 
 [[http://optitrack.com/|Optitrack]] is the motion tracking system installed in the Cyberzoo, consisting of a set of ceiling mounted cameras. The cameras use reflector markers that you may stick on an object, giving you a full 3D-position measure.
 
-'''MOTIVE''' is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [[#Natnet2ivy||Natnet2ivy]].
+'''MOTIVE''' is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
 
 The following video can help you get up-and-started, using an ARDrone 2.0 as an example: [[https://www.youtube.com/watch?v=7t6oqgIWGMc|ARDrone2 in Optitrack]]
 
@@ -47,7 +47,26 @@ When your drone is in the arena, you should see the reflectors as orange points 
 
 ### Airframe
 
-The Optitrack tracking data is used by the drone by making it think that Optitrack is a GPS. This doesn't happen automatically, and a few modifications to the Airframe are required to enable it to fly indoor inside the CyberZoo.
+The Optitrack tracking data is used by the drone by making it think that Optitrack is a GPS. This doesn't happen automatically, and a few modifications to the Airframe are required to enable it to fly indoor inside the CyberZoo. If you plan to fly the same drone in the CyberZoo and outdoors, it's a good idea to create two separate airframes.
+
+**1. Change GPS module**
+
+```xml
+<module name="gps" type="datalink"/>
+```
+
+**2. Configure the AHRS module**
+
+The choice of AHRS module is up to you. However, there are a few differences to outdoor flight. Inside the metal frame of the CyberZoo, in the middle of the Aircraft Hall, the magnetometer is unlikely to give reliable data, thus it should be disabled, and GPS heading enabled. Normally, GPS heading is not used at low speeds, therefore if you want to keep using the heading data while hovering you will need to set AHRS_HEADING_UPDATE_GPS_MIN_SPEED to 0. You can also enable forward acceleration compensation from GPS speed. 
+
+```xml
+<define name="USE_AHRS_GPS_ACCELERATIONS" value="TRUE"/>
+<module name="ahrs" type="your_ahrs_choice"> 
+    <configure name="AHRS_USE_MAGNETOMETER" value="FALSE"/> 
+    <define name="AHRS_MAG_UPDATE_ALL_AXIS" value="FALSE"/>
+    <define name="AHRS_USE_GPS_HEADING" value="TRUE"/>
+    <define name="AHRS_HEADING_UPDATE_GPS_MIN_SPEED" value="0" unit="m/s"/>
+```
 
 ### Natnet2ivy
 
@@ -65,9 +84,8 @@ For example, for a drone with MOTIVE User ID 1 and Paparazzi Aircraft ID 2, the 
 
 The additional `-small -tf 10` flags force smaller packets of data and 10Hz transmission frequency respectively. For all Natnet2ivy options, run natnet2ivy in terminal with the `-h` or `--help` flag.
 
-```
-~$ cd PAPARAZZI_HOME/sw/ground_segment/misc/
-~$ ./natnet2ivy -h
+```shell
+~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -h
 ```
 
 # Frequently Asked Questions and Issues
