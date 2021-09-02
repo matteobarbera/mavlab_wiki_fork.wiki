@@ -67,27 +67,25 @@ $PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
 # Frequently Asked Questions and Issues
 
 - ''' The LAN Cable is connected to my laptop, I created an object in MOTIVE, and I am using Natnet2ivy with the correct ID, but I still have no 3D fix '''
-  
-  In this case, make sure that MOTIVE is broadcasting the data. Open the Streaming Pane [[https://v22.wiki.optitrack.com/index.php?title=Data_Streaming_Pane]]. Make sure that:
-  
- 1. Broadcast Frame Data (at top) is checked
- 2. "Stream Rigid Bodies" is set to true.
-    
-  
-  [[https://v22.wiki.optitrack.com/images/1/11/DataStreaming_Pane_21.png]]
-  
+
+In this case, make sure that MOTIVE is broadcasting the data. Open the Streaming Pane [[https://v22.wiki.optitrack.com/index.php?title=Data_Streaming_Pane]]. Make sure that:
+
+1. Broadcast Frame Data (at top) is checked 
+
+2. "Stream Rigid Bodies" is set to true.
+
+[[https://v22.wiki.optitrack.com/images/1/11/DataStreaming_Pane_21.png]]
+
 - '''Cyberzoo seems/is calibrated, yet the reflectors within MOTIVE still seem to flicker. Why?'''
-  
 
 Possible reasons are:
- 1. The current exposure of the Optitrack cameras is low. Increasing this may help with seeing the markers.
- 2. Your markers are too small or not well attached.
+      1. The current exposure of the Optitrack cameras is low. Increasing this may help with seeing the markers.
+      2. Your markers are too small or not well attached.
 
 - '''I cannot change the User Data number for the object I created '''.
-  
-  This is a current bug within MOTIVE. You just have to use the value that MOTIVE creates when using the object.
-  
 
+This is a current bug within MOTIVE. You just have to use the value that MOTIVE creates when using the object.
+  
 # Looking at log data in MATLAB
 
 The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported) can be loaded to Matlab using the following script:
