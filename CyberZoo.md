@@ -15,7 +15,7 @@ The Cyberzoo is an indoor arena where we perform our tests. It is equipped with 
 
 [Optitrack](https://optitrack.com/) is the motion tracking system installed in the Cyberzoo, consisting of a set of ceiling mounted cameras. The cameras use reflector markers that you may stick on an object, giving you a full 3D-position measure.
 
-MOTIVE is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer, where it can be opened from the Desktop. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
+[MOTIVE](https://v22.wiki.optitrack.com/index.php?title=Motive_Documentation) is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer, where it can be opened from the Desktop. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
 
 ## Optitrack Calibration for the Cyberzoo
 
@@ -23,9 +23,9 @@ From time to time, it is necessary to recalibrate the Cyberzoo. This will help m
 
 If you have never done this before, then it is best to get someone who knows how to do it to help you through it quickly. Either way, it is best to be with two people, so that one of you can walk around the Cyberzoo to get calibration data points while the other can check the calibration status.
 
-General step-by-step instructions on how to calibrate the Cyberzoo can be found at: [[http://wiki.optitrack.com/index.php?title=Calibration]].
+General step-by-step instructions on how to calibrate the Cyberzoo can be found [here](http://wiki.optitrack.com/index.php?title=Calibration).
 
-'''IMPORTANT:''': The last step in the calibration requires placing a frame on the ground in order to define the [0,0] point of the Cyberzoo, as well as where the axis point to. Notice that in the middle of the Cyberzoo, there is a large black-arrow on the ground pointing towards the right. '''The convention in our Cyberzoo is that the longer end of the frame is placed along this arrow, please stick to this convention when calibrating the Cyberzoo'''.
+**IMPORTANT**: The last step in the calibration requires placing a frame on the ground in order to define the [0,0] point of the Cyberzoo, as well as where the axis point to. Notice that in the middle of the Cyberzoo, there is a large black-arrow on the ground pointing towards the right. '''The convention in our Cyberzoo is that the longer end of the frame is placed along this arrow, please stick to this convention when calibrating the Cyberzoo'''.
 
 To verify if the Cyberzoo is correctly calibrated, you can (and should!) check the following:
 
@@ -33,6 +33,7 @@ To verify if the Cyberzoo is correctly calibrated, you can (and should!) check t
 * The position of the markers is correct
 
 Prior to flying, from within Paparazzi's Ground Control Station (GCS) you should check that:
+
 • '''The position of your drone in the arena is correct''', and if you manually move the drone this position changes.
 • '''The heading of your drone is correct''': point your drone in different directions and verify the drone is looking in the right direction on your ground station (if not: did you calibrate the rigid body in optitrack with the nose pointing in the direction of the arrow?).
 • '''The positions of your waypoints are correct'''': walk with your drone to the waypoints in your flight plan and verify that they are inside the arena (not too close to the nets) and safely reachable for the drone.
