@@ -34,9 +34,9 @@ To verify if the Cyberzoo is correctly calibrated, you can (and should!) check t
 
 Prior to flying, from within Paparazzi's Ground Control Station (GCS) you should check that:
 
-• '''The position of your drone in the arena is correct''', and if you manually move the drone this position changes.
-• '''The heading of your drone is correct''': point your drone in different directions and verify the drone is looking in the right direction on your ground station (if not: did you calibrate the rigid body in optitrack with the nose pointing in the direction of the arrow?).
-• '''The positions of your waypoints are correct'''': walk with your drone to the waypoints in your flight plan and verify that they are inside the arena (not too close to the nets) and safely reachable for the drone.
+- *The position of your drone in the arena is correct* and if you manually move the drone this position changes.
+- *The heading of your drone is correct*: point your drone in different directions and verify the drone is looking in the right direction on your ground station (if not: did you calibrate the rigid body in optitrack with the nose pointing in the direction of the arrow?).
+- *The positions of your waypoints are correct*: walk with your drone to the waypoints in your flight plan and verify that they are inside the arena (not too close to the nets) and safely reachable for the drone.
 
 ## Creating an object in MOTIVE
 
@@ -79,19 +79,19 @@ You have to make sure that natnet2ivy has correct arguments that tell it the MOT
 
 For example, for a drone with MOTIVE User ID 1 and Paparazzi Aircraft ID 2, the following will work. 
 
-```
-~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
+```shell
+:~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
 ```
 
 The additional `-small -tf 10` flags force smaller packets of data and 10Hz transmission frequency respectively. For all Natnet2ivy options, run natnet2ivy in terminal with the `-h` or `--help` flag.
 
-```shell
-~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -h
+```
+:~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -h
 ```
 
 # Frequently Asked Questions and Issues
 
-- ''' The LAN Cable is connected to my laptop, I created an object in MOTIVE, and I am using Natnet2ivy with the correct ID, but I still have no 3D fix '''
+- *"The LAN Cable is connected to my laptop, I created an object in MOTIVE, and I am using Natnet2ivy with the correct ID, but I still have no 3D fix"*
 
 In this case, make sure that MOTIVE is broadcasting the data. Open the Streaming Pane [[https://v22.wiki.optitrack.com/index.php?title=Data_Streaming_Pane]]. Make sure that:
 
@@ -101,27 +101,25 @@ In this case, make sure that MOTIVE is broadcasting the data. Open the Streaming
 
 [[https://v22.wiki.optitrack.com/images/1/11/DataStreaming_Pane_21.png]]
 
-- '''Cyberzoo seems/is calibrated, yet the reflectors within MOTIVE still seem to flicker. Why?'''
+- *"Cyberzoo seems/is calibrated, yet the reflectors within MOTIVE still seem to flicker. Why?"*
 
 Possible reasons are:
       1. The current exposure of the Optitrack cameras is low. Increasing this may help with seeing the markers.
       2. Your markers are too small or not well attached.
 
-- '''I cannot change the User Data number for the object I created '''.
+- *"I cannot change the User Data number for the object I created"*
 
 This is a current bug within MOTIVE. You just have to use the value that MOTIVE creates when using the object.
 
 # Looking at log data in MATLAB
 
-The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported). If you recorded multiple Takes and wish to export all of them, it is also possible to perform a batch export by using the [Motive Batch Processor](https://v22.wiki.optitrack.com/index.php?title=Motive_Batch_Processor). This is a separate application that can be started from the searchbar of the CyberZoo PC. There are exporter scripts in the ExampleScripts folder, found in the directory `[Motive Directory]\MotiveBatchProcessor\ExampleScripts\`.
+The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported). If you recorded multiple Takes and wish to export all of them, it is also possible to perform a batch export by using the [Motive Batch Processor](https://v22.wiki.optitrack.com/index.php?title=Motive_Batch_Processor). This is a separate application that can be started from the searchbar of the CyberZoo PC. There are exporter scripts in the ExampleScripts folder, found in the directory `[Motive Directory]\MotiveBatchProcessor\ExampleScripts\`. The C# script works without having to install any additional software, and will export all rigid bodies, including individual marker data, with length in millimeters and attitude in quaternions with [x y z w] convention.
 
 The CSV data can be loaded to Matlab using the following [MATLAB script](https://github.com/matejkarasek/OptiTrack_CSV_import).
 
 # Recording video via the IP cameras
 
-## IP-cameras
-
-The CyberZoo is equipped with two wide angle IP cameras [[http://www.grandstream.com/sites/default/files/Resources/GXV3610_V2_QIG.pdf || Grandstream GXV3610]]. Both cameras cover the whole tracking volume; one is located at the top center of the arena and one its corner. Their stream can be displayed and recorded e.g. using VLC by opening the following addresses:
+The CyberZoo is equipped with two wide angle IP cameras. Both cameras cover the whole tracking volume; one is located at the top center of the arena and one its corner. Their stream can be displayed and recorded e.g. using VLC by opening the following addresses:
 
 * IP Camera Corner: rtsp://192.168.209.168/0
 * IP Camera Top: rtsp://192.168.209.169/0
