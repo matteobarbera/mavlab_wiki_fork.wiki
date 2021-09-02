@@ -31,8 +31,8 @@ General step-by-step instructions on how to calibrate the Cyberzoo can be found 
 
 To verify if the Cyberzoo is correctly calibrated, you can (and should!) check the following:
 
-- The markers are visible within MOTIVE (no blinking spots in the Optitrack software)
-- The position of the markers is correct
+* The markers are visible within MOTIVE (no blinking spots in the Optitrack software)
+* The position of the markers is correct
 
 Prior to flying, from within Paparazzi's Ground Control Station (GCS) you should check that:
 • '''The position of your drone in the arena is correct''', and if you manually move the drone this position changes.
@@ -55,14 +55,20 @@ Paparazzi relies on an application called natnet2ivy in order to interface with 
 Natnet2ivy receives aircraft position information through the Optitrack system NatNet UDP stream and forwards it to the ivy bus. An aircraft with the GPS subsystem "datalink" is then able to parse the GPS position and use it to navigate inside the Optitrack system. Essentially, Optitrack will replace GPS.
 
 You can run NatNet from within Paparazzi by selecting Tools->NatNet in the GCS.
-You have to make sure that natnet2ivy has correct arguments that tell it the MOTIVE User Data ID for the object as well as the Paparazzi Aircraft ID (top left on the paparazzi screen)
-For example, for a drone with MOTIVE ID 1 and Paparazzi ID 2, the following will work.
-{{{
-#!div style="font-size: 80%"
- {{{#!sh
-$PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
- }}}
-}}}
+You have to make sure that natnet2ivy has correct arguments that tell it the MOTIVE User Data ID for the object as well as the Paparazzi Aircraft ID (top left on the paparazzi screen).
+
+For example, for a drone with MOTIVE User ID 1 and Paparazzi Aircraft ID 2, the following will work. 
+
+```
+~$ PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
+```
+
+The additional `-small -tf 10` flags force smaller packets of data and 10Hz transmission frequency respectively. For all Natnet2ivy options, run natnet2ivy in terminal with the `-h` or `--help` flag.
+
+```
+~$ cd PAPARAZZI_HOME/sw/ground_segment/misc/
+~$ ./natnet2ivy -h
+```
 
 # Frequently Asked Questions and Issues
 
@@ -85,7 +91,7 @@ Possible reasons are:
 - '''I cannot change the User Data number for the object I created '''.
 
 This is a current bug within MOTIVE. You just have to use the value that MOTIVE creates when using the object.
-  
+
 # Looking at log data in MATLAB
 
 The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported) can be loaded to Matlab using the following script:
@@ -97,12 +103,12 @@ https://github.com/matejkarasek/OptiTrack_CSV_import
 
 The CyberZoo is equipped with two wide angle IP cameras [[http://www.grandstream.com/sites/default/files/Resources/GXV3610_V2_QIG.pdf || Grandstream GXV3610]]. Both cameras cover the whole tracking volume; one is located at the top center of the arena and one its corner. Their stream can be displayed and recorded e.g. using VLC by opening the following addresses:
 
-- IP Camera Corner: rtsp://192.168.209.168/0
-- IP Camera Top: rtsp://192.168.209.169/0
+* IP Camera Corner: rtsp://192.168.209.168/0
+* IP Camera Top: rtsp://192.168.209.169/0
 
-To record a stream in VLC, open Media --> Open Network Stream, enter the URL (see above), click on the small triangle next to Play and select Convert. Create a new profile (button on the right) with the following settings:
+To record a stream in VLC, open Media --> Open Network Stream, enter the URL (see above), click on the small triangle next to Play and select Convert. Create a new profile (button on the right) with  the following settings:
 
-- Profile Name -> **RAW stream** that has Encapsulation MP4/MOV
+* Profile Name -> **RAW stream** that has Encapsulation MP4/MOV
   ** Video codec -> tick _Video_ + _Keep original video track_
 
 Select the created or default profile, select the destination file and click start. You will not see the video, but it is being recorded in the background. Stop the recording by pressing the stop button in VLC. This will record the stream as is, without re-encoding, and thus it does not require much CPU power. If you want to record both cameras, do the same for the second camera in a new VLC window.
@@ -111,4 +117,4 @@ Of course, you can also do all this from the command line, feel free to share th
 
 # Links
 
-- Add your helpful links here and below plz
+* Add your helpful links here and below plz
