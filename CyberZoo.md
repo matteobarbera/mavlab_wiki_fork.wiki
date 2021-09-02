@@ -9,15 +9,13 @@ To get access to this calendar, contact the [responsible person](Responsible-Per
 
 The Cyberzoo is an indoor arena where we perform our tests. It is equipped with a motion tracking system so that we may also record ground-truth data for validation. After reading this page you should be able to use the CyberZoo and perform flights, do measurements, read log files, interface with MATLAB, etc.
 
-'''NOTE:''' this page already assumes you installed Paparazzi, which is the software we generally use to fly the drones. If you haven't done so already, then read [[paparazzi|here]].
+**NOTE:**  this page already assumes you installed Paparazzi, which is the software we generally use to fly the drones. If you haven't done so already, then read the [installation instructions](https://wiki.paparazziuav.org/wiki/Installation).
 
 # Getting started with Optitrack
 
-[[http://optitrack.com/|Optitrack]] is the motion tracking system installed in the Cyberzoo, consisting of a set of ceiling mounted cameras. The cameras use reflector markers that you may stick on an object, giving you a full 3D-position measure.
+[Optitrack](https://optitrack.com/) is the motion tracking system installed in the Cyberzoo, consisting of a set of ceiling mounted cameras. The cameras use reflector markers that you may stick on an object, giving you a full 3D-position measure.
 
-'''MOTIVE''' is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
-
-The following video can help you get up-and-started, using an ARDrone 2.0 as an example: [[https://www.youtube.com/watch?v=7t6oqgIWGMc|ARDrone2 in Optitrack]]
+'''MOTIVE''' is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer, where it can be opened from the Desktop. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
 
 ## Optitrack Calibration for the Cyberzoo
 
@@ -76,6 +74,8 @@ Natnet2ivy receives aircraft position information through the Optitrack system N
 You can run NatNet from within Paparazzi by selecting Tools->NatNet in the GCS.
 You have to make sure that natnet2ivy has correct arguments that tell it the MOTIVE User Data ID for the object as well as the Paparazzi Aircraft ID (top left on the paparazzi screen).
 
+**Note:** Your computer must be hooked up to one of the LAN cables connected to the large router under the computer  before it can receive data
+
 For example, for a drone with MOTIVE User ID 1 and Paparazzi Aircraft ID 2, the following will work. 
 
 ```
@@ -112,8 +112,9 @@ This is a current bug within MOTIVE. You just have to use the value that MOTIVE 
 
 # Looking at log data in MATLAB
 
-The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported) can be loaded to Matlab using the following script:
-https://github.com/matejkarasek/OptiTrack_CSV_import
+The data recorded in the Motive software (exported as csv files with default options, i.e. quaternions are used for attitude and individual markers are also exported). If you recorded multiple Takes and wish to export all of them, it is also possible to perform a batch export by using the [Motive Batch Processor](https://v22.wiki.optitrack.com/index.php?title=Motive_Batch_Processor). This is a separate application that can be started from the searchbar of the CyberZoo PC. There are exporter scripts in the ExampleScripts folder, found in the directory `[Motive Directory]\MotiveBatchProcessor\ExampleScripts\`.
+
+The CSV data can be loaded to Matlab using the following [MATLAB script](https://github.com/matejkarasek/OptiTrack_CSV_import).
 
 # Recording video via the IP cameras
 
