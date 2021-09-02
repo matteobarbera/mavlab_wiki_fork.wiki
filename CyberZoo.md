@@ -15,7 +15,7 @@ The Cyberzoo is an indoor arena where we perform our tests. It is equipped with 
 
 [Optitrack](https://optitrack.com/) is the motion tracking system installed in the Cyberzoo, consisting of a set of ceiling mounted cameras. The cameras use reflector markers that you may stick on an object, giving you a full 3D-position measure.
 
-'''MOTIVE''' is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer, where it can be opened from the Desktop. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
+MOTIVE is the software that interfaces with Optitrack. This runs on the main Cyberzoo computer, where it can be opened from the Desktop. MOTIVE interfaces with the Optitrack system and afterwards broadcasts 3D-fix data over the LAN cables. You may hook these up to your computer in order to receive the data. For more information on this, see [Natnet2ivy](#natnet2ivy).
 
 ## Optitrack Calibration for the Cyberzoo
 
