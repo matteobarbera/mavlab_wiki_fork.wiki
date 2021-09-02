@@ -70,9 +70,8 @@ $PAPARAZZI_HOME/sw/ground_segment/misc/natnet2ivy -small -tf 10 -ac 1 2
   
   In this case, make sure that MOTIVE is broadcasting the data. Open the Streaming Pane [[https://v22.wiki.optitrack.com/index.php?title=Data_Streaming_Pane]]. Make sure that:
   
-  1. Broadcast Frame Data (at top) is checked
-    
-  2. "Stream Rigid Bodies" is set to true.
+ 1. Broadcast Frame Data (at top) is checked
+ 2. "Stream Rigid Bodies" is set to true.
     
   
   [[https://v22.wiki.optitrack.com/images/1/11/DataStreaming_Pane_21.png]]
